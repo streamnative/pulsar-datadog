@@ -1,0 +1,2088 @@
+{
+    "title": "StreamNative Services - Pulsar Monitoring",
+    "description": "Monitoring dashboard for StreamNative services built on Apache Pulsar. Covers messaging rates, storage, broker health, BookKeeper, and JVM/system resources.",
+    "widgets": [
+        {
+            "id": 100000001,
+            "definition": {
+                "title": "Overview",
+                "type": "group",
+                "layout_type": "ordered",
+                "widgets": [
+                    {
+                        "id": 200000001,
+                        "definition": {
+                            "type": "note",
+                            "content": "**StreamNative / Pulsar**\n\nKey resource counts and message backlog at a glance.",
+                            "background_color": "vivid_blue",
+                            "font_size": "14",
+                            "text_align": "left",
+                            "vertical_align": "center",
+                            "show_tick": false,
+                            "tick_pos": "50%",
+                            "tick_edge": "left"
+                        },
+                        "layout": {
+                            "x": 0,
+                            "y": 0,
+                            "width": 2,
+                            "height": 2
+                        }
+                    },
+                    {
+                        "id": 200000002,
+                        "definition": {
+                            "title": "Topics",
+                            "type": "query_value",
+                            "requests": [
+                                {
+                                    "response_format": "scalar",
+                                    "queries": [
+                                        {
+                                            "data_source": "metrics",
+                                            "name": "query1",
+                                            "query": "avg:pulsar.pulsar_topics_count{*}",
+                                            "aggregator": "last"
+                                        }
+                                    ],
+                                    "formulas": [
+                                        {
+                                            "formula": "query1"
+                                        }
+                                    ]
+                                }
+                            ],
+                            "autoscale": true,
+                            "precision": 0
+                        },
+                        "layout": {
+                            "x": 2,
+                            "y": 0,
+                            "width": 2,
+                            "height": 2
+                        }
+                    },
+                    {
+                        "id": 200000003,
+                        "definition": {
+                            "title": "Producers",
+                            "type": "query_value",
+                            "requests": [
+                                {
+                                    "response_format": "scalar",
+                                    "queries": [
+                                        {
+                                            "data_source": "metrics",
+                                            "name": "query1",
+                                            "query": "avg:pulsar.pulsar_producers_count{*}",
+                                            "aggregator": "last"
+                                        }
+                                    ],
+                                    "formulas": [
+                                        {
+                                            "formula": "query1"
+                                        }
+                                    ]
+                                }
+                            ],
+                            "autoscale": true,
+                            "precision": 0
+                        },
+                        "layout": {
+                            "x": 4,
+                            "y": 0,
+                            "width": 2,
+                            "height": 2
+                        }
+                    },
+                    {
+                        "id": 200000004,
+                        "definition": {
+                            "title": "Consumers",
+                            "type": "query_value",
+                            "requests": [
+                                {
+                                    "response_format": "scalar",
+                                    "queries": [
+                                        {
+                                            "data_source": "metrics",
+                                            "name": "query1",
+                                            "query": "avg:pulsar.pulsar_consumers_count{*}",
+                                            "aggregator": "last"
+                                        }
+                                    ],
+                                    "formulas": [
+                                        {
+                                            "formula": "query1"
+                                        }
+                                    ]
+                                }
+                            ],
+                            "autoscale": true,
+                            "precision": 0
+                        },
+                        "layout": {
+                            "x": 6,
+                            "y": 0,
+                            "width": 2,
+                            "height": 2
+                        }
+                    },
+                    {
+                        "id": 200000005,
+                        "definition": {
+                            "title": "Subscriptions",
+                            "type": "query_value",
+                            "requests": [
+                                {
+                                    "response_format": "scalar",
+                                    "queries": [
+                                        {
+                                            "data_source": "metrics",
+                                            "name": "query1",
+                                            "query": "avg:pulsar.pulsar_subscriptions_count{*}",
+                                            "aggregator": "last"
+                                        }
+                                    ],
+                                    "formulas": [
+                                        {
+                                            "formula": "query1"
+                                        }
+                                    ]
+                                }
+                            ],
+                            "autoscale": true,
+                            "precision": 0
+                        },
+                        "layout": {
+                            "x": 8,
+                            "y": 0,
+                            "width": 2,
+                            "height": 2
+                        }
+                    },
+                    {
+                        "id": 200000006,
+                        "definition": {
+                            "title": "Message Backlog",
+                            "type": "query_value",
+                            "requests": [
+                                {
+                                    "response_format": "scalar",
+                                    "queries": [
+                                        {
+                                            "data_source": "metrics",
+                                            "name": "query1",
+                                            "query": "sum:pulsar.pulsar_msg_backlog{*}",
+                                            "aggregator": "last"
+                                        }
+                                    ],
+                                    "formulas": [
+                                        {
+                                            "formula": "query1"
+                                        }
+                                    ],
+                                    "conditional_formats": [
+                                        {
+                                            "comparator": ">",
+                                            "value": 100,
+                                            "palette": "white_on_red"
+                                        },
+                                        {
+                                            "comparator": ">",
+                                            "value": 10,
+                                            "palette": "white_on_yellow"
+                                        },
+                                        {
+                                            "comparator": "<=",
+                                            "value": 10,
+                                            "palette": "white_on_green"
+                                        }
+                                    ]
+                                }
+                            ],
+                            "autoscale": true,
+                            "precision": 0
+                        },
+                        "layout": {
+                            "x": 10,
+                            "y": 0,
+                            "width": 2,
+                            "height": 2
+                        }
+                    }
+                ]
+            },
+            "layout": {
+                "x": 0,
+                "y": 0,
+                "width": 12,
+                "height": 3
+            }
+        },
+        {
+            "id": 100000002,
+            "definition": {
+                "title": "Messaging Rates & Throughput",
+                "type": "group",
+                "layout_type": "ordered",
+                "widgets": [
+                    {
+                        "id": 300000010,
+                        "definition": {
+                            "title": "Message Rate In vs Out",
+                            "show_legend": false,
+                            "type": "timeseries",
+                            "requests": [
+                                {
+                                    "response_format": "timeseries",
+                                    "queries": [
+                                        {
+                                            "data_source": "metrics",
+                                            "name": "rate_in",
+                                            "query": "avg:pulsar.pulsar_rate_in{*}"
+                                        },
+                                        {
+                                            "data_source": "metrics",
+                                            "name": "rate_out",
+                                            "query": "avg:pulsar.pulsar_rate_out{*}"
+                                        }
+                                    ],
+                                    "formulas": [
+                                        {
+                                            "alias": "Rate In",
+                                            "formula": "rate_in"
+                                        },
+                                        {
+                                            "alias": "Rate Out",
+                                            "formula": "rate_out"
+                                        }
+                                    ],
+                                    "display_type": "line"
+                                }
+                            ]
+                        },
+                        "layout": {
+                            "x": 0,
+                            "y": 0,
+                            "width": 6,
+                            "height": 3
+                        }
+                    },
+                    {
+                        "id": 300000011,
+                        "definition": {
+                            "title": "Throughput In vs Out",
+                            "show_legend": false,
+                            "type": "timeseries",
+                            "requests": [
+                                {
+                                    "response_format": "timeseries",
+                                    "queries": [
+                                        {
+                                            "data_source": "metrics",
+                                            "name": "tp_in",
+                                            "query": "avg:pulsar.pulsar_throughput_in{*}"
+                                        },
+                                        {
+                                            "data_source": "metrics",
+                                            "name": "tp_out",
+                                            "query": "avg:pulsar.pulsar_throughput_out{*}"
+                                        }
+                                    ],
+                                    "formulas": [
+                                        {
+                                            "alias": "Throughput In",
+                                            "formula": "tp_in"
+                                        },
+                                        {
+                                            "alias": "Throughput Out",
+                                            "formula": "tp_out"
+                                        }
+                                    ],
+                                    "display_type": "line"
+                                }
+                            ]
+                        },
+                        "layout": {
+                            "x": 6,
+                            "y": 0,
+                            "width": 6,
+                            "height": 3
+                        }
+                    },
+                    {
+                        "id": 300000012,
+                        "definition": {
+                            "title": "Message Backlog Over Time",
+                            "show_legend": false,
+                            "type": "timeseries",
+                            "requests": [
+                                {
+                                    "response_format": "timeseries",
+                                    "queries": [
+                                        {
+                                            "data_source": "metrics",
+                                            "name": "backlog",
+                                            "query": "sum:pulsar.pulsar_msg_backlog{*}"
+                                        }
+                                    ],
+                                    "formulas": [
+                                        {
+                                            "alias": "Backlog",
+                                            "formula": "backlog"
+                                        }
+                                    ],
+                                    "style": {
+                                        "palette": "warm"
+                                    },
+                                    "display_type": "area"
+                                }
+                            ]
+                        },
+                        "layout": {
+                            "x": 0,
+                            "y": 3,
+                            "width": 6,
+                            "height": 3
+                        }
+                    },
+                    {
+                        "id": 300000013,
+                        "definition": {
+                            "title": "Storage Write Rate",
+                            "show_legend": false,
+                            "type": "timeseries",
+                            "requests": [
+                                {
+                                    "response_format": "timeseries",
+                                    "queries": [
+                                        {
+                                            "data_source": "metrics",
+                                            "name": "write_rate",
+                                            "query": "avg:pulsar.pulsar_storage_write_rate{*}"
+                                        }
+                                    ],
+                                    "formulas": [
+                                        {
+                                            "alias": "Write Rate",
+                                            "formula": "write_rate"
+                                        }
+                                    ],
+                                    "style": {
+                                        "palette": "purple"
+                                    },
+                                    "display_type": "bars"
+                                }
+                            ]
+                        },
+                        "layout": {
+                            "x": 6,
+                            "y": 3,
+                            "width": 6,
+                            "height": 3
+                        }
+                    }
+                ]
+            },
+            "layout": {
+                "x": 0,
+                "y": 3,
+                "width": 12,
+                "height": 1
+            }
+        },
+        {
+            "id": 100000003,
+            "definition": {
+                "title": "Storage & Latency",
+                "type": "group",
+                "layout_type": "ordered",
+                "widgets": [
+                    {
+                        "id": 400000001,
+                        "definition": {
+                            "title": "Storage Size",
+                            "type": "query_value",
+                            "requests": [
+                                {
+                                    "response_format": "scalar",
+                                    "queries": [
+                                        {
+                                            "data_source": "metrics",
+                                            "name": "query1",
+                                            "query": "sum:pulsar.pulsar_storage_size{*}",
+                                            "aggregator": "last"
+                                        }
+                                    ],
+                                    "formulas": [
+                                        {
+                                            "formula": "query1",
+                                            "number_format": {
+                                                "unit": {
+                                                    "type": "canonical_unit",
+                                                    "unit_name": "byte"
+                                                }
+                                            }
+                                        }
+                                    ]
+                                }
+                            ],
+                            "autoscale": true,
+                            "precision": 2
+                        },
+                        "layout": {
+                            "x": 0,
+                            "y": 0,
+                            "width": 3,
+                            "height": 2
+                        }
+                    },
+                    {
+                        "id": 400000002,
+                        "definition": {
+                            "title": "Storage Backlog Size",
+                            "type": "query_value",
+                            "requests": [
+                                {
+                                    "response_format": "scalar",
+                                    "queries": [
+                                        {
+                                            "data_source": "metrics",
+                                            "name": "query1",
+                                            "query": "sum:pulsar.pulsar_storage_backlog_size{*}",
+                                            "aggregator": "last"
+                                        }
+                                    ],
+                                    "formulas": [
+                                        {
+                                            "formula": "query1",
+                                            "number_format": {
+                                                "unit": {
+                                                    "type": "canonical_unit",
+                                                    "unit_name": "byte"
+                                                }
+                                            }
+                                        }
+                                    ]
+                                }
+                            ],
+                            "autoscale": true,
+                            "precision": 2
+                        },
+                        "layout": {
+                            "x": 3,
+                            "y": 0,
+                            "width": 3,
+                            "height": 2
+                        }
+                    },
+                    {
+                        "id": 400000003,
+                        "definition": {
+                            "title": "Bookie Server Status",
+                            "type": "query_value",
+                            "requests": [
+                                {
+                                    "response_format": "scalar",
+                                    "queries": [
+                                        {
+                                            "data_source": "metrics",
+                                            "name": "query1",
+                                            "query": "avg:pulsar.bookie_SERVER_STATUS{*}",
+                                            "aggregator": "last"
+                                        }
+                                    ],
+                                    "formulas": [
+                                        {
+                                            "formula": "query1"
+                                        }
+                                    ],
+                                    "conditional_formats": [
+                                        {
+                                            "comparator": ">=",
+                                            "value": 1,
+                                            "palette": "white_on_green"
+                                        },
+                                        {
+                                            "comparator": "<",
+                                            "value": 1,
+                                            "palette": "white_on_red"
+                                        }
+                                    ]
+                                }
+                            ],
+                            "autoscale": false,
+                            "precision": 0
+                        },
+                        "layout": {
+                            "x": 6,
+                            "y": 0,
+                            "width": 3,
+                            "height": 2
+                        }
+                    },
+                    {
+                        "id": 400000004,
+                        "definition": {
+                            "title": "Alive Connections",
+                            "type": "query_value",
+                            "requests": [
+                                {
+                                    "response_format": "scalar",
+                                    "queries": [
+                                        {
+                                            "data_source": "metrics",
+                                            "name": "query1",
+                                            "query": "avg:pulsar.num_alive_connections{*}",
+                                            "aggregator": "last"
+                                        }
+                                    ],
+                                    "formulas": [
+                                        {
+                                            "formula": "query1"
+                                        }
+                                    ]
+                                }
+                            ],
+                            "autoscale": true,
+                            "precision": 0
+                        },
+                        "layout": {
+                            "x": 9,
+                            "y": 0,
+                            "width": 3,
+                            "height": 2
+                        }
+                    },
+                    {
+                        "id": 400000005,
+                        "definition": {
+                            "title": "Storage Size Over Time",
+                            "show_legend": false,
+                            "type": "timeseries",
+                            "requests": [
+                                {
+                                    "response_format": "timeseries",
+                                    "queries": [
+                                        {
+                                            "data_source": "metrics",
+                                            "name": "size",
+                                            "query": "sum:pulsar.pulsar_storage_size{*}"
+                                        }
+                                    ],
+                                    "formulas": [
+                                        {
+                                            "alias": "Storage Size",
+                                            "formula": "size",
+                                            "number_format": {
+                                                "unit": {
+                                                    "type": "canonical_unit",
+                                                    "unit_name": "byte"
+                                                }
+                                            }
+                                        }
+                                    ],
+                                    "style": {
+                                        "palette": "cool"
+                                    },
+                                    "display_type": "area"
+                                }
+                            ]
+                        },
+                        "layout": {
+                            "x": 0,
+                            "y": 2,
+                            "width": 6,
+                            "height": 3
+                        }
+                    },
+                    {
+                        "id": 400000006,
+                        "definition": {
+                            "title": "Storage Backlog Over Time",
+                            "show_legend": false,
+                            "type": "timeseries",
+                            "requests": [
+                                {
+                                    "response_format": "timeseries",
+                                    "queries": [
+                                        {
+                                            "data_source": "metrics",
+                                            "name": "backlog",
+                                            "query": "sum:pulsar.pulsar_storage_backlog_size{*}"
+                                        }
+                                    ],
+                                    "formulas": [
+                                        {
+                                            "alias": "Backlog Size",
+                                            "formula": "backlog",
+                                            "number_format": {
+                                                "unit": {
+                                                    "type": "canonical_unit",
+                                                    "unit_name": "byte"
+                                                }
+                                            }
+                                        }
+                                    ],
+                                    "style": {
+                                        "palette": "warm"
+                                    },
+                                    "display_type": "area"
+                                }
+                            ]
+                        },
+                        "layout": {
+                            "x": 6,
+                            "y": 2,
+                            "width": 6,
+                            "height": 3
+                        }
+                    },
+                    {
+                        "id": 400000007,
+                        "definition": {
+                            "title": "Storage Write Latency Distribution",
+                            "show_legend": false,
+                            "type": "timeseries",
+                            "requests": [
+                                {
+                                    "response_format": "timeseries",
+                                    "queries": [
+                                        {
+                                            "data_source": "metrics",
+                                            "name": "le5",
+                                            "query": "avg:pulsar.pulsar_storage_write_latency_le_5{*}"
+                                        },
+                                        {
+                                            "data_source": "metrics",
+                                            "name": "le10",
+                                            "query": "avg:pulsar.pulsar_storage_write_latency_le_10{*}"
+                                        },
+                                        {
+                                            "data_source": "metrics",
+                                            "name": "le20",
+                                            "query": "avg:pulsar.pulsar_storage_write_latency_le_20{*}"
+                                        },
+                                        {
+                                            "data_source": "metrics",
+                                            "name": "le50",
+                                            "query": "avg:pulsar.pulsar_storage_write_latency_le_50{*}"
+                                        }
+                                    ],
+                                    "formulas": [
+                                        {
+                                            "alias": "<=5ms",
+                                            "formula": "le5"
+                                        },
+                                        {
+                                            "alias": "<=10ms",
+                                            "formula": "le10"
+                                        },
+                                        {
+                                            "alias": "<=20ms",
+                                            "formula": "le20"
+                                        },
+                                        {
+                                            "alias": "<=50ms",
+                                            "formula": "le50"
+                                        }
+                                    ],
+                                    "display_type": "bars"
+                                }
+                            ]
+                        },
+                        "layout": {
+                            "x": 0,
+                            "y": 5,
+                            "width": 6,
+                            "height": 3
+                        }
+                    },
+                    {
+                        "id": 400000008,
+                        "definition": {
+                            "title": "E2E Latency & Publish Latency",
+                            "show_legend": false,
+                            "type": "timeseries",
+                            "requests": [
+                                {
+                                    "response_format": "timeseries",
+                                    "queries": [
+                                        {
+                                            "data_source": "metrics",
+                                            "name": "e2e",
+                                            "query": "avg:pulsar.pulsar_detector_e2e_latency_ms.sum{*}.as_count()"
+                                        },
+                                        {
+                                            "data_source": "metrics",
+                                            "name": "publish",
+                                            "query": "avg:pulsar.pulsar_detector_publish_latency_ms.sum{*}.as_count()"
+                                        }
+                                    ],
+                                    "formulas": [
+                                        {
+                                            "alias": "E2E Latency (ms)",
+                                            "formula": "e2e"
+                                        },
+                                        {
+                                            "alias": "Publish Latency (ms)",
+                                            "formula": "publish"
+                                        }
+                                    ],
+                                    "display_type": "line"
+                                }
+                            ]
+                        },
+                        "layout": {
+                            "x": 6,
+                            "y": 5,
+                            "width": 6,
+                            "height": 3
+                        }
+                    }
+                ]
+            },
+            "layout": {
+                "x": 0,
+                "y": 4,
+                "width": 12,
+                "height": 1
+            }
+        },
+        {
+            "id": 100000004,
+            "definition": {
+                "title": "Broker Metrics",
+                "type": "group",
+                "layout_type": "ordered",
+                "widgets": [
+                    {
+                        "id": 500000001,
+                        "definition": {
+                            "title": "Broker Topics",
+                            "type": "query_value",
+                            "requests": [
+                                {
+                                    "response_format": "scalar",
+                                    "queries": [
+                                        {
+                                            "data_source": "metrics",
+                                            "name": "query1",
+                                            "query": "avg:pulsar.pulsar_broker_topics_count{*}",
+                                            "aggregator": "last"
+                                        }
+                                    ],
+                                    "formulas": [
+                                        {
+                                            "formula": "query1"
+                                        }
+                                    ]
+                                }
+                            ],
+                            "autoscale": true,
+                            "precision": 0
+                        },
+                        "layout": {
+                            "x": 0,
+                            "y": 0,
+                            "width": 2,
+                            "height": 2
+                        }
+                    },
+                    {
+                        "id": 500000002,
+                        "definition": {
+                            "title": "Broker Producers",
+                            "type": "query_value",
+                            "requests": [
+                                {
+                                    "response_format": "scalar",
+                                    "queries": [
+                                        {
+                                            "data_source": "metrics",
+                                            "name": "query1",
+                                            "query": "avg:pulsar.pulsar_broker_producers_count{*}",
+                                            "aggregator": "last"
+                                        }
+                                    ],
+                                    "formulas": [
+                                        {
+                                            "formula": "query1"
+                                        }
+                                    ]
+                                }
+                            ],
+                            "autoscale": true,
+                            "precision": 0
+                        },
+                        "layout": {
+                            "x": 2,
+                            "y": 0,
+                            "width": 2,
+                            "height": 2
+                        }
+                    },
+                    {
+                        "id": 500000003,
+                        "definition": {
+                            "title": "Broker Consumers",
+                            "type": "query_value",
+                            "requests": [
+                                {
+                                    "response_format": "scalar",
+                                    "queries": [
+                                        {
+                                            "data_source": "metrics",
+                                            "name": "query1",
+                                            "query": "avg:pulsar.pulsar_broker_consumers_count{*}",
+                                            "aggregator": "last"
+                                        }
+                                    ],
+                                    "formulas": [
+                                        {
+                                            "formula": "query1"
+                                        }
+                                    ]
+                                }
+                            ],
+                            "autoscale": true,
+                            "precision": 0
+                        },
+                        "layout": {
+                            "x": 4,
+                            "y": 0,
+                            "width": 2,
+                            "height": 2
+                        }
+                    },
+                    {
+                        "id": 500000004,
+                        "definition": {
+                            "title": "Broker Subscriptions",
+                            "type": "query_value",
+                            "requests": [
+                                {
+                                    "response_format": "scalar",
+                                    "queries": [
+                                        {
+                                            "data_source": "metrics",
+                                            "name": "query1",
+                                            "query": "avg:pulsar.pulsar_broker_subscriptions_count{*}",
+                                            "aggregator": "last"
+                                        }
+                                    ],
+                                    "formulas": [
+                                        {
+                                            "formula": "query1"
+                                        }
+                                    ]
+                                }
+                            ],
+                            "autoscale": true,
+                            "precision": 0
+                        },
+                        "layout": {
+                            "x": 6,
+                            "y": 0,
+                            "width": 2,
+                            "height": 2
+                        }
+                    },
+                    {
+                        "id": 500000005,
+                        "definition": {
+                            "title": "Pending Lookups",
+                            "type": "query_value",
+                            "requests": [
+                                {
+                                    "response_format": "scalar",
+                                    "queries": [
+                                        {
+                                            "data_source": "metrics",
+                                            "name": "query1",
+                                            "query": "avg:pulsar.pulsar_broker_lookup_pending_requests{*}",
+                                            "aggregator": "last"
+                                        }
+                                    ],
+                                    "formulas": [
+                                        {
+                                            "formula": "query1"
+                                        }
+                                    ],
+                                    "conditional_formats": [
+                                        {
+                                            "comparator": ">",
+                                            "value": 10,
+                                            "palette": "white_on_red"
+                                        },
+                                        {
+                                            "comparator": ">",
+                                            "value": 0,
+                                            "palette": "white_on_yellow"
+                                        },
+                                        {
+                                            "comparator": "<=",
+                                            "value": 0,
+                                            "palette": "white_on_green"
+                                        }
+                                    ]
+                                }
+                            ],
+                            "autoscale": true,
+                            "precision": 0
+                        },
+                        "layout": {
+                            "x": 8,
+                            "y": 0,
+                            "width": 2,
+                            "height": 2
+                        }
+                    },
+                    {
+                        "id": 500000006,
+                        "definition": {
+                            "title": "Publish Latency",
+                            "type": "query_value",
+                            "requests": [
+                                {
+                                    "response_format": "scalar",
+                                    "queries": [
+                                        {
+                                            "data_source": "metrics",
+                                            "name": "query1",
+                                            "query": "avg:pulsar.pulsar_broker_publish_latency.sum{*}.as_count()",
+                                            "aggregator": "last"
+                                        }
+                                    ],
+                                    "formulas": [
+                                        {
+                                            "formula": "query1"
+                                        }
+                                    ]
+                                }
+                            ],
+                            "autoscale": true,
+                            "precision": 2
+                        },
+                        "layout": {
+                            "x": 10,
+                            "y": 0,
+                            "width": 2,
+                            "height": 2
+                        }
+                    },
+                    {
+                        "id": 500000007,
+                        "definition": {
+                            "title": "Broker Rate In vs Out",
+                            "show_legend": false,
+                            "type": "timeseries",
+                            "requests": [
+                                {
+                                    "response_format": "timeseries",
+                                    "queries": [
+                                        {
+                                            "data_source": "metrics",
+                                            "name": "broker_in",
+                                            "query": "avg:pulsar.pulsar_broker_rate_in{*}"
+                                        },
+                                        {
+                                            "data_source": "metrics",
+                                            "name": "broker_out",
+                                            "query": "avg:pulsar.pulsar_broker_rate_out{*}"
+                                        }
+                                    ],
+                                    "formulas": [
+                                        {
+                                            "alias": "Broker Rate In",
+                                            "formula": "broker_in"
+                                        },
+                                        {
+                                            "alias": "Broker Rate Out",
+                                            "formula": "broker_out"
+                                        }
+                                    ],
+                                    "display_type": "line"
+                                }
+                            ]
+                        },
+                        "layout": {
+                            "x": 0,
+                            "y": 2,
+                            "width": 6,
+                            "height": 3
+                        }
+                    },
+                    {
+                        "id": 500000008,
+                        "definition": {
+                            "title": "Broker Bytes In vs Out",
+                            "show_legend": false,
+                            "type": "timeseries",
+                            "requests": [
+                                {
+                                    "response_format": "timeseries",
+                                    "queries": [
+                                        {
+                                            "data_source": "metrics",
+                                            "name": "bytes_in",
+                                            "query": "avg:pulsar.pulsar_broker_in_bytes.count{*}.as_count()"
+                                        },
+                                        {
+                                            "data_source": "metrics",
+                                            "name": "bytes_out",
+                                            "query": "avg:pulsar.pulsar_broker_out_bytes.count{*}.as_count()"
+                                        }
+                                    ],
+                                    "formulas": [
+                                        {
+                                            "alias": "Bytes In",
+                                            "formula": "bytes_in",
+                                            "number_format": {
+                                                "unit": {
+                                                    "type": "canonical_unit",
+                                                    "unit_name": "byte"
+                                                }
+                                            }
+                                        },
+                                        {
+                                            "alias": "Bytes Out",
+                                            "formula": "bytes_out",
+                                            "number_format": {
+                                                "unit": {
+                                                    "type": "canonical_unit",
+                                                    "unit_name": "byte"
+                                                }
+                                            }
+                                        }
+                                    ],
+                                    "display_type": "line"
+                                }
+                            ]
+                        },
+                        "layout": {
+                            "x": 6,
+                            "y": 2,
+                            "width": 6,
+                            "height": 3
+                        }
+                    }
+                ]
+            },
+            "layout": {
+                "x": 0,
+                "y": 5,
+                "width": 12,
+                "height": 1
+            }
+        },
+        {
+            "id": 100000005,
+            "definition": {
+                "title": "BookKeeper",
+                "type": "group",
+                "layout_type": "ordered",
+                "widgets": [
+                    {
+                        "id": 600000001,
+                        "definition": {
+                            "title": "Bookie Entries",
+                            "type": "query_value",
+                            "requests": [
+                                {
+                                    "response_format": "scalar",
+                                    "queries": [
+                                        {
+                                            "data_source": "metrics",
+                                            "name": "query1",
+                                            "query": "avg:pulsar.bookie_entries_count{*}",
+                                            "aggregator": "last"
+                                        }
+                                    ],
+                                    "formulas": [
+                                        {
+                                            "formula": "query1"
+                                        }
+                                    ]
+                                }
+                            ],
+                            "autoscale": true,
+                            "precision": 0
+                        },
+                        "layout": {
+                            "x": 0,
+                            "y": 0,
+                            "width": 3,
+                            "height": 2
+                        }
+                    },
+                    {
+                        "id": 600000002,
+                        "definition": {
+                            "title": "Bookie Ledgers",
+                            "type": "query_value",
+                            "requests": [
+                                {
+                                    "response_format": "scalar",
+                                    "queries": [
+                                        {
+                                            "data_source": "metrics",
+                                            "name": "query1",
+                                            "query": "avg:pulsar.bookie_ledgers_count{*}",
+                                            "aggregator": "last"
+                                        }
+                                    ],
+                                    "formulas": [
+                                        {
+                                            "formula": "query1"
+                                        }
+                                    ]
+                                }
+                            ],
+                            "autoscale": true,
+                            "precision": 0
+                        },
+                        "layout": {
+                            "x": 3,
+                            "y": 0,
+                            "width": 3,
+                            "height": 2
+                        }
+                    },
+                    {
+                        "id": 600000003,
+                        "definition": {
+                            "title": "Read Cache Size",
+                            "type": "query_value",
+                            "requests": [
+                                {
+                                    "response_format": "scalar",
+                                    "queries": [
+                                        {
+                                            "data_source": "metrics",
+                                            "name": "query1",
+                                            "query": "avg:pulsar.bookie_read_cache_size{*}",
+                                            "aggregator": "last"
+                                        }
+                                    ],
+                                    "formulas": [
+                                        {
+                                            "formula": "query1",
+                                            "number_format": {
+                                                "unit": {
+                                                    "type": "canonical_unit",
+                                                    "unit_name": "byte"
+                                                }
+                                            }
+                                        }
+                                    ]
+                                }
+                            ],
+                            "autoscale": true,
+                            "precision": 2
+                        },
+                        "layout": {
+                            "x": 6,
+                            "y": 0,
+                            "width": 3,
+                            "height": 2
+                        }
+                    },
+                    {
+                        "id": 600000004,
+                        "definition": {
+                            "title": "Write Cache Size",
+                            "type": "query_value",
+                            "requests": [
+                                {
+                                    "response_format": "scalar",
+                                    "queries": [
+                                        {
+                                            "data_source": "metrics",
+                                            "name": "query1",
+                                            "query": "avg:pulsar.bookie_write_cache_size{*}",
+                                            "aggregator": "last"
+                                        }
+                                    ],
+                                    "formulas": [
+                                        {
+                                            "formula": "query1",
+                                            "number_format": {
+                                                "unit": {
+                                                    "type": "canonical_unit",
+                                                    "unit_name": "byte"
+                                                }
+                                            }
+                                        }
+                                    ]
+                                }
+                            ],
+                            "autoscale": true,
+                            "precision": 2
+                        },
+                        "layout": {
+                            "x": 9,
+                            "y": 0,
+                            "width": 3,
+                            "height": 2
+                        }
+                    },
+                    {
+                        "id": 600000005,
+                        "definition": {
+                            "title": "Bookie Add Entry Latency",
+                            "show_legend": false,
+                            "type": "timeseries",
+                            "requests": [
+                                {
+                                    "response_format": "timeseries",
+                                    "queries": [
+                                        {
+                                            "data_source": "metrics",
+                                            "name": "add_sum",
+                                            "query": "avg:pulsar.bookie_add_entry.sum{*}.as_count()"
+                                        },
+                                        {
+                                            "data_source": "metrics",
+                                            "name": "add_count",
+                                            "query": "avg:pulsar.bookie_add_entry.count{*}.as_count()"
+                                        }
+                                    ],
+                                    "formulas": [
+                                        {
+                                            "alias": "Avg Add Entry Latency",
+                                            "formula": "add_sum / add_count"
+                                        }
+                                    ],
+                                    "display_type": "line"
+                                }
+                            ]
+                        },
+                        "layout": {
+                            "x": 0,
+                            "y": 2,
+                            "width": 6,
+                            "height": 3
+                        }
+                    },
+                    {
+                        "id": 600000006,
+                        "definition": {
+                            "title": "Bookie Read Entry Latency",
+                            "show_legend": false,
+                            "type": "timeseries",
+                            "requests": [
+                                {
+                                    "response_format": "timeseries",
+                                    "queries": [
+                                        {
+                                            "data_source": "metrics",
+                                            "name": "read_sum",
+                                            "query": "avg:pulsar.bookie_read_entry.sum{*}.as_count()"
+                                        },
+                                        {
+                                            "data_source": "metrics",
+                                            "name": "read_count",
+                                            "query": "avg:pulsar.bookie_read_entry.count{*}.as_count()"
+                                        }
+                                    ],
+                                    "formulas": [
+                                        {
+                                            "alias": "Avg Read Entry Latency",
+                                            "formula": "read_sum / read_count"
+                                        }
+                                    ],
+                                    "display_type": "line"
+                                }
+                            ]
+                        },
+                        "layout": {
+                            "x": 6,
+                            "y": 2,
+                            "width": 6,
+                            "height": 3
+                        }
+                    }
+                ]
+            },
+            "layout": {
+                "x": 0,
+                "y": 6,
+                "width": 12,
+                "height": 1
+            }
+        },
+        {
+            "id": 100000006,
+            "definition": {
+                "title": "JVM & System Resources",
+                "type": "group",
+                "layout_type": "ordered",
+                "widgets": [
+                    {
+                        "id": 700000001,
+                        "definition": {
+                            "title": "JVM Memory Used",
+                            "type": "query_value",
+                            "requests": [
+                                {
+                                    "response_format": "scalar",
+                                    "queries": [
+                                        {
+                                            "data_source": "metrics",
+                                            "name": "query1",
+                                            "query": "avg:pulsar.jvm_memory_bytes_used{*}",
+                                            "aggregator": "last"
+                                        }
+                                    ],
+                                    "formulas": [
+                                        {
+                                            "formula": "query1",
+                                            "number_format": {
+                                                "unit": {
+                                                    "type": "canonical_unit",
+                                                    "unit_name": "byte"
+                                                }
+                                            }
+                                        }
+                                    ]
+                                }
+                            ],
+                            "autoscale": true,
+                            "precision": 2
+                        },
+                        "layout": {
+                            "x": 0,
+                            "y": 0,
+                            "width": 3,
+                            "height": 2
+                        }
+                    },
+                    {
+                        "id": 700000002,
+                        "definition": {
+                            "title": "JVM Memory Max",
+                            "type": "query_value",
+                            "requests": [
+                                {
+                                    "response_format": "scalar",
+                                    "queries": [
+                                        {
+                                            "data_source": "metrics",
+                                            "name": "query1",
+                                            "query": "avg:pulsar.jvm_memory_bytes_max{*}",
+                                            "aggregator": "last"
+                                        }
+                                    ],
+                                    "formulas": [
+                                        {
+                                            "formula": "query1",
+                                            "number_format": {
+                                                "unit": {
+                                                    "type": "canonical_unit",
+                                                    "unit_name": "byte"
+                                                }
+                                            }
+                                        }
+                                    ]
+                                }
+                            ],
+                            "autoscale": true,
+                            "precision": 2
+                        },
+                        "layout": {
+                            "x": 3,
+                            "y": 0,
+                            "width": 3,
+                            "height": 2
+                        }
+                    },
+                    {
+                        "id": 700000003,
+                        "definition": {
+                            "title": "JVM Threads",
+                            "type": "query_value",
+                            "requests": [
+                                {
+                                    "response_format": "scalar",
+                                    "queries": [
+                                        {
+                                            "data_source": "metrics",
+                                            "name": "query1",
+                                            "query": "avg:pulsar.jvm_threads_current{*}",
+                                            "aggregator": "last"
+                                        }
+                                    ],
+                                    "formulas": [
+                                        {
+                                            "formula": "query1"
+                                        }
+                                    ]
+                                }
+                            ],
+                            "autoscale": true,
+                            "precision": 0
+                        },
+                        "layout": {
+                            "x": 6,
+                            "y": 0,
+                            "width": 3,
+                            "height": 2
+                        }
+                    },
+                    {
+                        "id": 700000004,
+                        "definition": {
+                            "title": "Open File Descriptors",
+                            "type": "query_value",
+                            "requests": [
+                                {
+                                    "response_format": "scalar",
+                                    "queries": [
+                                        {
+                                            "data_source": "metrics",
+                                            "name": "query1",
+                                            "query": "avg:pulsar.process_open_fds{*}",
+                                            "aggregator": "last"
+                                        }
+                                    ],
+                                    "formulas": [
+                                        {
+                                            "formula": "query1"
+                                        }
+                                    ]
+                                }
+                            ],
+                            "autoscale": true,
+                            "precision": 0
+                        },
+                        "layout": {
+                            "x": 9,
+                            "y": 0,
+                            "width": 3,
+                            "height": 2
+                        }
+                    },
+                    {
+                        "id": 700000005,
+                        "definition": {
+                            "title": "JVM Memory Usage Over Time",
+                            "show_legend": false,
+                            "type": "timeseries",
+                            "requests": [
+                                {
+                                    "response_format": "timeseries",
+                                    "queries": [
+                                        {
+                                            "data_source": "metrics",
+                                            "name": "used",
+                                            "query": "avg:pulsar.jvm_memory_bytes_used{*}"
+                                        },
+                                        {
+                                            "data_source": "metrics",
+                                            "name": "maxmem",
+                                            "query": "avg:pulsar.jvm_memory_bytes_max{*}"
+                                        }
+                                    ],
+                                    "formulas": [
+                                        {
+                                            "alias": "Used",
+                                            "formula": "used",
+                                            "number_format": {
+                                                "unit": {
+                                                    "type": "canonical_unit",
+                                                    "unit_name": "byte"
+                                                }
+                                            }
+                                        },
+                                        {
+                                            "alias": "Max",
+                                            "formula": "maxmem",
+                                            "number_format": {
+                                                "unit": {
+                                                    "type": "canonical_unit",
+                                                    "unit_name": "byte"
+                                                }
+                                            }
+                                        }
+                                    ],
+                                    "display_type": "line"
+                                }
+                            ]
+                        },
+                        "layout": {
+                            "x": 0,
+                            "y": 2,
+                            "width": 6,
+                            "height": 3
+                        }
+                    },
+                    {
+                        "id": 700000006,
+                        "definition": {
+                            "title": "GC Collection Time",
+                            "show_legend": false,
+                            "type": "timeseries",
+                            "requests": [
+                                {
+                                    "response_format": "timeseries",
+                                    "queries": [
+                                        {
+                                            "data_source": "metrics",
+                                            "name": "gc",
+                                            "query": "avg:pulsar.jvm_gc_collection_seconds.sum{*}.as_count()"
+                                        }
+                                    ],
+                                    "formulas": [
+                                        {
+                                            "alias": "GC Time (s)",
+                                            "formula": "gc"
+                                        }
+                                    ],
+                                    "style": {
+                                        "palette": "orange"
+                                    },
+                                    "display_type": "bars"
+                                }
+                            ]
+                        },
+                        "layout": {
+                            "x": 6,
+                            "y": 2,
+                            "width": 6,
+                            "height": 3
+                        }
+                    },
+                    {
+                        "id": 700000007,
+                        "definition": {
+                            "title": "CPU Usage (Process CPU Seconds)",
+                            "show_legend": false,
+                            "type": "timeseries",
+                            "requests": [
+                                {
+                                    "response_format": "timeseries",
+                                    "queries": [
+                                        {
+                                            "data_source": "metrics",
+                                            "name": "cpu",
+                                            "query": "avg:pulsar.process_cpu_seconds.count{*}.as_count()"
+                                        }
+                                    ],
+                                    "formulas": [
+                                        {
+                                            "alias": "CPU Seconds",
+                                            "formula": "cpu"
+                                        }
+                                    ],
+                                    "style": {
+                                        "palette": "dog_classic"
+                                    },
+                                    "display_type": "line"
+                                }
+                            ]
+                        },
+                        "layout": {
+                            "x": 0,
+                            "y": 5,
+                            "width": 6,
+                            "height": 3
+                        }
+                    },
+                    {
+                        "id": 700000008,
+                        "definition": {
+                            "title": "JVM Threads & Open FDs Over Time",
+                            "show_legend": false,
+                            "type": "timeseries",
+                            "requests": [
+                                {
+                                    "response_format": "timeseries",
+                                    "queries": [
+                                        {
+                                            "data_source": "metrics",
+                                            "name": "threads",
+                                            "query": "avg:pulsar.jvm_threads_current{*}"
+                                        },
+                                        {
+                                            "data_source": "metrics",
+                                            "name": "fds",
+                                            "query": "avg:pulsar.process_open_fds{*}"
+                                        }
+                                    ],
+                                    "formulas": [
+                                        {
+                                            "alias": "Threads",
+                                            "formula": "threads"
+                                        },
+                                        {
+                                            "alias": "Open FDs",
+                                            "formula": "fds"
+                                        }
+                                    ],
+                                    "display_type": "line"
+                                }
+                            ]
+                        },
+                        "layout": {
+                            "x": 6,
+                            "y": 5,
+                            "width": 6,
+                            "height": 3
+                        }
+                    }
+                ]
+            },
+            "layout": {
+                "x": 0,
+                "y": 7,
+                "width": 12,
+                "height": 1
+            }
+        },
+        {
+            "id": 800000000,
+            "definition": {
+                "title": "ZooKeeper Metrics",
+                "type": "group",
+                "layout_type": "ordered",
+                "widgets": [
+                    {
+                        "id": 800000001,
+                        "definition": {
+                            "title": "ZNode Count",
+                            "type": "query_value",
+                            "requests": [
+                                {
+                                    "response_format": "scalar",
+                                    "queries": [
+                                        {
+                                            "data_source": "metrics",
+                                            "name": "query1",
+                                            "query": "avg:pulsar.znode_count{*}",
+                                            "aggregator": "last"
+                                        }
+                                    ],
+                                    "formulas": [
+                                        {
+                                            "formula": "query1"
+                                        }
+                                    ]
+                                }
+                            ],
+                            "autoscale": true,
+                            "precision": 0
+                        },
+                        "layout": {
+                            "x": 0,
+                            "y": 0,
+                            "width": 2,
+                            "height": 2
+                        }
+                    },
+                    {
+                        "id": 800000002,
+                        "definition": {
+                            "title": "Watch Count",
+                            "type": "query_value",
+                            "requests": [
+                                {
+                                    "response_format": "scalar",
+                                    "queries": [
+                                        {
+                                            "data_source": "metrics",
+                                            "name": "query1",
+                                            "query": "avg:pulsar.watch_count{*}",
+                                            "aggregator": "last"
+                                        }
+                                    ],
+                                    "formulas": [
+                                        {
+                                            "formula": "query1"
+                                        }
+                                    ]
+                                }
+                            ],
+                            "autoscale": true,
+                            "precision": 0
+                        },
+                        "layout": {
+                            "x": 2,
+                            "y": 0,
+                            "width": 2,
+                            "height": 2
+                        }
+                    },
+                    {
+                        "id": 800000003,
+                        "definition": {
+                            "title": "Quorum Size",
+                            "type": "query_value",
+                            "requests": [
+                                {
+                                    "response_format": "scalar",
+                                    "queries": [
+                                        {
+                                            "data_source": "metrics",
+                                            "name": "query1",
+                                            "query": "avg:pulsar.quorum_size{*}",
+                                            "aggregator": "last"
+                                        }
+                                    ],
+                                    "formulas": [
+                                        {
+                                            "formula": "query1"
+                                        }
+                                    ]
+                                }
+                            ],
+                            "autoscale": true,
+                            "precision": 0
+                        },
+                        "layout": {
+                            "x": 4,
+                            "y": 0,
+                            "width": 2,
+                            "height": 2
+                        }
+                    },
+                    {
+                        "id": 800000004,
+                        "definition": {
+                            "title": "Synced Followers",
+                            "type": "query_value",
+                            "requests": [
+                                {
+                                    "response_format": "scalar",
+                                    "queries": [
+                                        {
+                                            "data_source": "metrics",
+                                            "name": "query1",
+                                            "query": "avg:pulsar.synced_followers{*}",
+                                            "aggregator": "last"
+                                        }
+                                    ],
+                                    "formulas": [
+                                        {
+                                            "formula": "query1"
+                                        }
+                                    ]
+                                }
+                            ],
+                            "autoscale": true,
+                            "precision": 0
+                        },
+                        "layout": {
+                            "x": 6,
+                            "y": 0,
+                            "width": 2,
+                            "height": 2
+                        }
+                    },
+                    {
+                        "id": 800000005,
+                        "definition": {
+                            "title": "Global Sessions",
+                            "type": "query_value",
+                            "requests": [
+                                {
+                                    "response_format": "scalar",
+                                    "queries": [
+                                        {
+                                            "data_source": "metrics",
+                                            "name": "query1",
+                                            "query": "avg:pulsar.global_sessions{*}",
+                                            "aggregator": "last"
+                                        }
+                                    ],
+                                    "formulas": [
+                                        {
+                                            "formula": "query1"
+                                        }
+                                    ]
+                                }
+                            ],
+                            "autoscale": true,
+                            "precision": 0
+                        },
+                        "layout": {
+                            "x": 8,
+                            "y": 0,
+                            "width": 2,
+                            "height": 2
+                        }
+                    },
+                    {
+                        "id": 800000006,
+                        "definition": {
+                            "title": "Outstanding Requests",
+                            "type": "query_value",
+                            "requests": [
+                                {
+                                    "response_format": "scalar",
+                                    "queries": [
+                                        {
+                                            "data_source": "metrics",
+                                            "name": "query1",
+                                            "query": "avg:pulsar.outstanding_requests{*}",
+                                            "aggregator": "last"
+                                        }
+                                    ],
+                                    "formulas": [
+                                        {
+                                            "formula": "query1"
+                                        }
+                                    ],
+                                    "conditional_formats": [
+                                        {
+                                            "comparator": ">",
+                                            "value": 10,
+                                            "palette": "white_on_red"
+                                        },
+                                        {
+                                            "comparator": ">",
+                                            "value": 0,
+                                            "palette": "white_on_yellow"
+                                        },
+                                        {
+                                            "comparator": "<=",
+                                            "value": 0,
+                                            "palette": "white_on_green"
+                                        }
+                                    ]
+                                }
+                            ],
+                            "autoscale": true,
+                            "precision": 0
+                        },
+                        "layout": {
+                            "x": 10,
+                            "y": 0,
+                            "width": 2,
+                            "height": 2
+                        }
+                    },
+                    {
+                        "id": 800000007,
+                        "definition": {
+                            "title": "Packets Sent vs Received",
+                            "show_legend": false,
+                            "type": "timeseries",
+                            "requests": [
+                                {
+                                    "response_format": "timeseries",
+                                    "queries": [
+                                        {
+                                            "data_source": "metrics",
+                                            "name": "sent",
+                                            "query": "avg:pulsar.packets_sent{*}"
+                                        },
+                                        {
+                                            "data_source": "metrics",
+                                            "name": "received",
+                                            "query": "avg:pulsar.packets_received{*}"
+                                        }
+                                    ],
+                                    "formulas": [
+                                        {
+                                            "alias": "Packets Sent",
+                                            "formula": "sent"
+                                        },
+                                        {
+                                            "alias": "Packets Received",
+                                            "formula": "received"
+                                        }
+                                    ],
+                                    "display_type": "line"
+                                }
+                            ]
+                        },
+                        "layout": {
+                            "x": 0,
+                            "y": 2,
+                            "width": 6,
+                            "height": 3
+                        }
+                    },
+                    {
+                        "id": 800000008,
+                        "definition": {
+                            "title": "Read / Update / Fsync Latency",
+                            "show_legend": false,
+                            "type": "timeseries",
+                            "requests": [
+                                {
+                                    "response_format": "timeseries",
+                                    "queries": [
+                                        {
+                                            "data_source": "metrics",
+                                            "name": "read_lat",
+                                            "query": "avg:pulsar.readlatency.sum{*}.as_count()"
+                                        },
+                                        {
+                                            "data_source": "metrics",
+                                            "name": "update_lat",
+                                            "query": "avg:pulsar.updatelatency.sum{*}.as_count()"
+                                        },
+                                        {
+                                            "data_source": "metrics",
+                                            "name": "fsync_lat",
+                                            "query": "avg:pulsar.fsynctime.sum{*}.as_count()"
+                                        }
+                                    ],
+                                    "formulas": [
+                                        {
+                                            "alias": "Read Latency",
+                                            "formula": "read_lat"
+                                        },
+                                        {
+                                            "alias": "Update Latency",
+                                            "formula": "update_lat"
+                                        },
+                                        {
+                                            "alias": "Fsync Time",
+                                            "formula": "fsync_lat"
+                                        }
+                                    ],
+                                    "display_type": "line"
+                                }
+                            ]
+                        },
+                        "layout": {
+                            "x": 6,
+                            "y": 2,
+                            "width": 6,
+                            "height": 3
+                        }
+                    },
+                    {
+                        "id": 800000009,
+                        "definition": {
+                            "title": "Proposal & Propagation Latency",
+                            "show_legend": false,
+                            "type": "timeseries",
+                            "requests": [
+                                {
+                                    "response_format": "timeseries",
+                                    "queries": [
+                                        {
+                                            "data_source": "metrics",
+                                            "name": "proposal",
+                                            "query": "avg:pulsar.proposal_latency.sum{*}.as_count()"
+                                        },
+                                        {
+                                            "data_source": "metrics",
+                                            "name": "propagation",
+                                            "query": "avg:pulsar.propagation_latency.sum{*}.as_count()"
+                                        }
+                                    ],
+                                    "formulas": [
+                                        {
+                                            "alias": "Proposal Latency",
+                                            "formula": "proposal"
+                                        },
+                                        {
+                                            "alias": "Propagation Latency",
+                                            "formula": "propagation"
+                                        }
+                                    ],
+                                    "display_type": "line"
+                                }
+                            ]
+                        },
+                        "layout": {
+                            "x": 0,
+                            "y": 5,
+                            "width": 6,
+                            "height": 3
+                        }
+                    },
+                    {
+                        "id": 800000010,
+                        "definition": {
+                            "title": "Data Size & Proposal Sizes",
+                            "show_legend": false,
+                            "type": "timeseries",
+                            "requests": [
+                                {
+                                    "response_format": "timeseries",
+                                    "queries": [
+                                        {
+                                            "data_source": "metrics",
+                                            "name": "data_size",
+                                            "query": "avg:pulsar.approximate_data_size{*}"
+                                        },
+                                        {
+                                            "data_source": "metrics",
+                                            "name": "max_prop",
+                                            "query": "avg:pulsar.max_proposal_size{*}"
+                                        },
+                                        {
+                                            "data_source": "metrics",
+                                            "name": "last_prop",
+                                            "query": "avg:pulsar.last_proposal_size{*}"
+                                        }
+                                    ],
+                                    "formulas": [
+                                        {
+                                            "alias": "Approximate Data Size",
+                                            "formula": "data_size",
+                                            "number_format": {
+                                                "unit": {
+                                                    "type": "canonical_unit",
+                                                    "unit_name": "byte"
+                                                }
+                                            }
+                                        },
+                                        {
+                                            "alias": "Max Proposal Size",
+                                            "formula": "max_prop",
+                                            "number_format": {
+                                                "unit": {
+                                                    "type": "canonical_unit",
+                                                    "unit_name": "byte"
+                                                }
+                                            }
+                                        },
+                                        {
+                                            "alias": "Last Proposal Size",
+                                            "formula": "last_prop",
+                                            "number_format": {
+                                                "unit": {
+                                                    "type": "canonical_unit",
+                                                    "unit_name": "byte"
+                                                }
+                                            }
+                                        }
+                                    ],
+                                    "display_type": "line"
+                                }
+                            ]
+                        },
+                        "layout": {
+                            "x": 6,
+                            "y": 5,
+                            "width": 6,
+                            "height": 3
+                        }
+                    }
+                ]
+            },
+            "layout": {
+                "x": 0,
+                "y": 8,
+                "width": 12,
+                "height": 1
+            }
+        }
+    ],
+    "template_variables": [],
+    "layout_type": "ordered",
+    "notify_list": [],
+    "pause_auto_refresh": false,
+    "reflow_type": "fixed",
+    "tags": [
+        "ai:created_with_ai"
+    ]
+}
