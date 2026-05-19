@@ -389,7 +389,7 @@
                 "x": 0,
                 "y": 3,
                 "width": 12,
-                "height": 1
+                "height": 7
             }
         },
         {
@@ -745,9 +745,9 @@
             },
             "layout": {
                 "x": 0,
-                "y": 4,
+                "y": 10,
                 "width": 12,
-                "height": 1
+                "height": 9
             }
         },
         {
@@ -1072,9 +1072,9 @@
             },
             "layout": {
                 "x": 0,
-                "y": 5,
+                "y": 19,
                 "width": 12,
-                "height": 1
+                "height": 6
             }
         },
         {
@@ -1308,9 +1308,10 @@
             },
             "layout": {
                 "x": 0,
-                "y": 6,
+                "y": 50,
                 "width": 12,
-                "height": 1
+                "height": 6,
+                "is_column_break": true
             }
         },
         {
@@ -1636,9 +1637,9 @@
             },
             "layout": {
                 "x": 0,
-                "y": 7,
+                "y": 56,
                 "width": 12,
-                "height": 1
+                "height": 9
             }
         },
         {
@@ -2071,9 +2072,165 @@
             },
             "layout": {
                 "x": 0,
-                "y": 8,
+                "y": 65,
                 "width": 12,
-                "height": 1
+                "height": 9
+            }
+        },
+        {
+            "id": 9100000001,
+            "definition": {
+                "title": "Backlog Top 10",
+                "type": "group",
+                "layout_type": "ordered",
+                "widgets": [
+                    {
+                        "id": 9200000001,
+                        "definition": {
+                            "title": "Top 10 Namespace Backlog (Messages)",
+                            "type": "toplist",
+                            "requests": [
+                                {
+                                    "queries": [
+                                        {
+                                            "data_source": "metrics",
+                                            "name": "query1",
+                                            "query": "sum:pulsar.pulsar_msg_backlog{*} by {namespace}",
+                                            "aggregator": "last"
+                                        }
+                                    ],
+                                    "formulas": [
+                                        {
+                                            "formula": "query1",
+                                            "limit": {
+                                                "count": 10,
+                                                "order": "desc"
+                                            }
+                                        }
+                                    ],
+                                    "response_format": "scalar"
+                                }
+                            ]
+                        },
+                        "layout": {
+                            "x": 0,
+                            "y": 0,
+                            "width": 6,
+                            "height": 4
+                        }
+                    },
+                    {
+                        "id": 9200000002,
+                        "definition": {
+                            "title": "Top 10 Namespace Backlog (Bytes)",
+                            "type": "toplist",
+                            "requests": [
+                                {
+                                    "queries": [
+                                        {
+                                            "data_source": "metrics",
+                                            "name": "query1",
+                                            "query": "sum:pulsar.pulsar_storage_backlog_size{*} by {namespace}",
+                                            "aggregator": "last"
+                                        }
+                                    ],
+                                    "formulas": [
+                                        {
+                                            "formula": "query1",
+                                            "limit": {
+                                                "count": 10,
+                                                "order": "desc"
+                                            }
+                                        }
+                                    ],
+                                    "response_format": "scalar"
+                                }
+                            ]
+                        },
+                        "layout": {
+                            "x": 6,
+                            "y": 0,
+                            "width": 6,
+                            "height": 4
+                        }
+                    },
+                    {
+                        "id": 9200000003,
+                        "definition": {
+                            "title": "Top 10 Topics Backlog (Messages)",
+                            "type": "toplist",
+                            "requests": [
+                                {
+                                    "queries": [
+                                        {
+                                            "data_source": "metrics",
+                                            "name": "query1",
+                                            "query": "sum:pulsar.pulsar_msg_backlog{*} by {topic}",
+                                            "aggregator": "last"
+                                        }
+                                    ],
+                                    "formulas": [
+                                        {
+                                            "formula": "query1",
+                                            "limit": {
+                                                "count": 10,
+                                                "order": "desc"
+                                            }
+                                        }
+                                    ],
+                                    "response_format": "scalar"
+                                }
+                            ]
+                        },
+                        "layout": {
+                            "x": 0,
+                            "y": 4,
+                            "width": 6,
+                            "height": 4
+                        }
+                    },
+                    {
+                        "id": 9200000004,
+                        "definition": {
+                            "title": "Top 10 Topics Backlog (Bytes)",
+                            "type": "toplist",
+                            "requests": [
+                                {
+                                    "queries": [
+                                        {
+                                            "data_source": "metrics",
+                                            "name": "query1",
+                                            "query": "sum:pulsar.pulsar_storage_backlog_size{*} by {topic}",
+                                            "aggregator": "last"
+                                        }
+                                    ],
+                                    "formulas": [
+                                        {
+                                            "formula": "query1",
+                                            "limit": {
+                                                "count": 10,
+                                                "order": "desc"
+                                            }
+                                        }
+                                    ],
+                                    "response_format": "scalar"
+                                }
+                            ]
+                        },
+                        "layout": {
+                            "x": 6,
+                            "y": 4,
+                            "width": 6,
+                            "height": 4
+                        }
+                    }
+                ]
+            },
+            "layout": {
+                "x": 0,
+                "y": 74,
+                "width": 12,
+                "height": 9
             }
         }
     ],
@@ -2082,7 +2239,4 @@
     "notify_list": [],
     "pause_auto_refresh": false,
     "reflow_type": "fixed",
-    "tags": [
-        "ai:created_with_ai"
-    ]
 }
